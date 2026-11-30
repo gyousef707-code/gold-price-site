@@ -181,7 +181,10 @@ async function fetchLocalGoldPrices() {
   const pound =
     local.pound ?? { sell: caratPrices[21]!.sell * 8, buy: caratPrices[21]!.buy * 8 };
 
-  const ounce_usd = globalOunce?.price ?? local.ounce_usd;
+  // سعر الأونصة بالدولار: الأولوية لنفس مصدر الصاغة اللي أسعار العيارات بتتحسب منه
+  // (قريب من سعر الذهب الفوري Spot)، لأن gold-api طلع أعلى منه بحوالي 24 دولار
+  // (غالبًا بيعرض عقود آجلة). gold-api بقى احتياطي لو المصدر المحلي مفيهوش الرقم.
+  const ounce_usd = local.ounce_usd ?? globalOunce?.price;
   const market_usd_rate = local.market_usd_rate ?? null;
   const bank_usd_rate = local.bank_usd_rate ?? (await safeUsdRate(null));
 
