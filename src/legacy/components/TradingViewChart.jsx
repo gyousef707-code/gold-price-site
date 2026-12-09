@@ -34,7 +34,7 @@ export default function TradingViewChart({ symbol, id, timezone = 'Africa/Cairo'
       script.innerHTML = JSON.stringify({
         autosize: false,
         width: '100%',
-        height: '350',
+        height: '450',
         symbol,
         interval: '60',
         timezone,
@@ -43,6 +43,9 @@ export default function TradingViewChart({ symbol, id, timezone = 'Africa/Cairo'
         locale: 'ar',
         enable_publishing: false,
         allow_symbol_change: true,
+        // شريط أدوات الرسم على الجنب (خطوط، فيبوناتشي، قياس...) زي المواقع العالمية
+        hide_side_toolbar: false,
+        hide_top_toolbar: false,
         calendar: false,
         support_host: 'https://www.tradingview.com',
       });
@@ -79,8 +82,29 @@ export default function TradingViewChart({ symbol, id, timezone = 'Africa/Cairo'
       <div className="section-title-bar">
         <h2><FaIcon icon="fa-solid fa-chart-area" /> الرسم البياني (TradingView)</h2>
       </div>
-      <div className="tradingview-widget-container" style={{ minHeight: 350 }}>
-        <div className="tradingview-widget-container__widget" id={id} ref={containerRef} />
+      <div className="tradingview-widget-container" style={{ minHeight: 450, position: 'relative' }}>
+        <div className="tradingview-widget-container__widget" id={id} ref={containerRef} style={{ height: 450 }} />
+        {/* علامة الموقع فوق الشارت (مكانها بعيد عن لوجو TradingView عشان شروط الاستخدام) */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '24%',
+            bottom: 96,
+            pointerEvents: 'none',
+            direction: 'ltr',
+            fontFamily: "'Cairo', Arial, sans-serif",
+            fontSize: 30,
+            fontWeight: 800,
+            letterSpacing: 2,
+            color: '#e3b341',
+            opacity: 0.45,
+            textShadow: '0 1px 6px rgba(0,0,0,.35)',
+            zIndex: 2,
+          }}
+        >
+          zahaby
+        </div>
       </div>
     </section>
   );
