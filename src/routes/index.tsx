@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import GoldPage from "@/legacy/pages/GoldPage.jsx";
 import { seoMeta } from "@/lib/seo";
 import { getGoldPrices } from "@/lib/market.server";
+import { getWeeklySummary } from "@/lib/home-summary.server";
+import { homeDescription } from "@/lib/home-seo";
 
 // مهلة أمان: لو السعر مجاش بسرعة (أقل من ثانية)، السيرفر يبعت الصفحة على
 // طول ويسيب المتصفح يجيب السعر بنفسه (زي ما كان بالظبط قبل كده)، عشان
@@ -21,18 +23,25 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     try {
       const initialGoldData = await withTimeout(getGoldPrices(), 1000);
-      return { initialGoldData };
+      // ملخص حركة السعر الأسبوعي (من الأرشيف) — لو اتأخر أو فشل بنكمل من غيره
+      const weeklySummary = await withTimeout(
+        getWeeklySummary({
+          k21: initialGoldData?.caratPrices?.[21]?.sell ?? null,
+          k24: initialGoldData?.caratPrices?.[24]?.sell ?? null,
+        }),
+        800,
+      );
+      return { initialGoldData, weeklySummary };
     } catch {
       // لو فشل الجلب وقت التحميل، الصفحة تكمل عادي وتجيب البيانات
       // من المتصفح زي ما كانت بتعمل قبل كده (سلوك احتياطي بدون أي كسر).
-      return { initialGoldData: null };
+      return { initialGoldData: null, weeklySummary: null };
     }
   },
-  head: () =>
+  head: ({ loaderData }) =>
     seoMeta({
-      title: "سعر الذهب اليوم في مصر | ذهبي",
-      description:
-        "تابع سعر الذهب اليوم في مصر لحظة بلحظة: عيار 24 و21 و18 وكل العيارات، بيع وشراء، محدثة أوتوماتيك.",
+      title: "سعر الذهب اليوم في مصر لحظة بلحظة | عيار 21 و24 | ذهبي",
+      description: homeDescription(loaderData?.initialGoldData),
       keywords: "سعر الذهب اليوم, اسعار الذهب في مصر, سعر الذهب عيار 21",
       path: "/",
     }),
@@ -40,7 +49,7 @@ export const Route = createFileRoute("/")({
 });
 
 function RouteComponent() {
-  const { initialGoldData } = Route.useLoaderData();
+  const { initialGoldData, weeklySummary } = Route.useLoaderData();
   return (
     <>
       <script
@@ -54,7 +63,7 @@ function RouteComponent() {
           }),
         }}
       />
-      <GoldPage initialGoldData={initialGoldData} />
+      <GoldPage initialGoldData={initialGoldData} weeklySummary={weeklySummary} />
     </>
   );
 }
