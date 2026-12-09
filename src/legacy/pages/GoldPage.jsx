@@ -19,6 +19,7 @@ import { shareCard } from '../lib/shareCard.js';
 import CalcTabs from '../components/CalcTabs.jsx';
 import SeoH1 from '../components/SeoH1.jsx';
 import HomeIntro from '../components/HomeIntro.jsx';
+import WeeklySummary from '../components/WeeklySummary.jsx';
 const RelatedArticles = lazy(() => import('../components/RelatedArticles.jsx'));
 const GoldCalculator = lazy(() => import('../components/calculators/GoldCalculator.jsx'));
 const ZakatCalculator = lazy(() => import('../components/calculators/ZakatCalculator.jsx'));
@@ -26,7 +27,7 @@ const SavingsCalculator = lazy(() => import('../components/calculators/SavingsCa
 
 const KARAT_ORDER = ['24', '22', '21', '18', '14', '12'];
 
-export default function GoldPage({ initialGoldData = null } = {}) {
+export default function GoldPage({ initialGoldData = null, weeklySummary = null } = {}) {
   const { data, loading, error } = useApiData('/api/public/gold-price', {
     intervalMs: 45000,
     initialData: initialGoldData,
@@ -236,6 +237,7 @@ export default function GoldPage({ initialGoldData = null } = {}) {
         </div>
       </section>
 
+      <WeeklySummary summary={weeklySummary} />
       <HomeIntro />
 
       <Suspense fallback={null}>
