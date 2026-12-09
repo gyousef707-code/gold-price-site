@@ -63,7 +63,7 @@ export default function GoldKaratPage() {
         <Link to="/#tool-gold-calc" className="btn">احسب قيمة ذهبك</Link>
       </div>
 
-      {price && (
+      {price && karat !== '24' && (
         <section aria-labelledby="kw-h" style={{ margin: '18px 0' }}>
           <h2 id="kw-h">سعر الذهب عيار {karat} بالوزن</h2>
           <table className="spec-table">
@@ -86,6 +86,16 @@ export default function GoldKaratPage() {
             </tbody>
           </table>
           <p style={{ fontSize: 13, opacity: 0.75 }}>الأسعار استرشادية ولا تشمل المصنعية ولا الضريبة.</p>
+        </section>
+      )}
+
+      {karat === '24' && (
+        <section aria-labelledby="kw-h" style={{ margin: '18px 0' }}>
+          <h2 id="kw-h">سعر سبائك الذهب عيار 24 بالوزن</h2>
+          <p>
+            السبائك بتتباع من عيار 24 بأوزان ثابتة. شوف سعر كل وزن (من 1 جرام لحد 100 جرام والأونصة)
+            مع حاسبة لأي وزن في صفحة <Link to="/gold/bars">سعر سبائك الذهب اليوم</Link>.
+          </p>
         </section>
       )}
 
@@ -135,6 +145,7 @@ export default function GoldKaratPage() {
             <li key={g.karat}><Link to={`/gold/${g.karat}`}>سعر عيار {g.karat} اليوم</Link></li>
           ))}
           <li><Link to="/gold/pound">سعر الجنيه الذهب اليوم</Link></li>
+          <li><Link to="/gold/bars">سعر سبائك الذهب اليوم</Link></li>
         </ul>
       </div>
     </div>

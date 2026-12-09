@@ -97,6 +97,7 @@ export default function GoldPoundPage() {
           {goldKaratsDesc.map((g) => (
             <li key={g.karat}><Link to={`/gold/${g.karat}`}>سعر عيار {g.karat} اليوم</Link></li>
           ))}
+          <li><Link to="/gold/bars">سعر سبائك الذهب اليوم</Link></li>
         </ul>
       </div>
     </div>
