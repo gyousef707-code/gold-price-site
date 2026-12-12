@@ -10,14 +10,18 @@ import { CURRENCY_META } from '../data/currencies.js';
 import { shareCard } from '../lib/shareCard.js';
 import { breadcrumbJsonLd } from '@/lib/jsonld.js';
 import SeoH1 from '../components/SeoH1.jsx';
+import CurrencyInfo from '../components/CurrencyInfo.jsx';
+import { currencyLabel } from '../data/currencyFacts.js';
 
-export default function CurrencyPage() {
+export default function CurrencyPage({ initialRates = null } = {}) {
   const params = useParams();
   const code = String(params.code || 'usd').toLowerCase();
   const meta = CURRENCY_META[code];
   const { data, loading, error } = useApiData('/api/public/currency-price', { intervalMs: 2 * 60000 });
   const { t, lang } = useLang();
-  const r = data?.rates?.[code];
+  // initialRates: الأسعار اللي السيرفر جابها قبل ما الصفحة تتبعت (بتظهر فورًا وجوجل يشوفها)
+  const rates = data?.rates ?? initialRates;
+  const r = rates?.[code];
 
   if (!meta) {
     return (
@@ -43,7 +47,7 @@ export default function CurrencyPage() {
 
   return (
     <div className="page-wrap">
-      <SeoH1>{lang === 'en' ? `${meta.name} price today in Egypt` : `سعر ${meta.name} اليوم في مصر`}</SeoH1>
+      <SeoH1>{lang === 'en' ? `${meta.name} price today in Egypt` : `سعر ${currencyLabel(meta.name)} اليوم في مصر`}</SeoH1>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: 'الرئيسية', path: '/' },
@@ -74,8 +78,8 @@ export default function CurrencyPage() {
         </div>
       </section>
 
-      {loading && <p className="loading-text">{t('loading')}</p>}
-      {error && !loading && <p className="error-text">{t('error')}</p>}
+      {loading && !rates && <p className="loading-text">{t('loading')}</p>}
+      {error && !loading && !rates && <p className="error-text">{t('error')}</p>}
 
       <section>
         <div className="gold-cards-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
@@ -100,9 +104,10 @@ export default function CurrencyPage() {
         <div className="section-title-bar">
           <h2><FaIcon icon="fa-solid fa-right-left" /> {t('converter.title')}</h2>
         </div>
-        <CurrencyConverter rates={data?.rates} selected={code} />
+        <CurrencyConverter rates={rates} selected={code} />
       </section>
 
+      <CurrencyInfo code={code} rates={rates} />
     </div>
   );
 }
