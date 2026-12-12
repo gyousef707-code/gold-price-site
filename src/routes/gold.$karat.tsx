@@ -2,16 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import GoldKaratPage from "@/legacy/pages/GoldKaratPage.jsx";
 import GoldPoundPage from "@/legacy/pages/GoldPoundPage.jsx";
 import GoldBarsPage from "@/legacy/pages/GoldBarsPage.jsx";
+import OuncePage from "@/legacy/pages/OuncePage.jsx";
 import { goldKarats } from "@/legacy/data/gold.js";
 import { seoMeta } from "@/lib/seo";
 import { egyptGoldLoader } from "@/lib/egypt-route";
 import { egyptBarsDescription, egyptKaratDescription, egyptPoundDescription } from "@/lib/live-seo";
+import { ounceDescription } from "@/lib/ounce-seo";
 
-// /gold/pound هي صفحة الجنيه الذهب، و/gold/bars صفحة سبائك الذهب، وأي قيمة تانية هي عيار (24, 22, 21 ...)
+// /gold/pound الجنيه الذهب، /gold/bars السبائك، /gold/ounce الأونصة، وأي قيمة تانية هي عيار (24, 22, 21 ...)
 function GoldKaratOrPound() {
   const { karat } = Route.useParams();
+  const data = Route.useLoaderData() as any;
   if (karat === "pound") return <GoldPoundPage />;
   if (karat === "bars") return <GoldBarsPage />;
+  if (karat === "ounce") return <OuncePage initialGold={data?.gold ?? null} />;
   return <GoldKaratPage />;
 }
 
@@ -39,6 +43,18 @@ export const Route = createFileRoute("/gold/$karat")({
         ),
         keywords: "سعر سبائك الذهب, سعر سبيكة الذهب اليوم, سبائك الذهب في مصر, سعر سبيكة 10 جرام",
         path: "/gold/bars",
+        type: "article",
+      });
+    }
+    if (params.karat === "ounce") {
+      return seoMeta({
+        title: "سعر أونصة الذهب اليوم بالجنيه والدولار | سعر الأوقية في مصر | ذهبي",
+        description: ounceDescription(
+          gold,
+          "سعر أونصة الذهب (الأوقية) اليوم بالدولار والجنيه المصري، وكام جرام في الأونصة، وإزاي تحسب سعرها بالجرام.",
+        ),
+        keywords: "سعر اونصة الذهب, سعر الاوقية اليوم, سعر الذهب عالميا, كام جرام في الاونصة",
+        path: "/gold/ounce",
         type: "article",
       });
     }

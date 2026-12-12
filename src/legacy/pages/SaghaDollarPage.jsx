@@ -160,6 +160,7 @@ export default function SaghaDollarPage({ initialGold = null } = {}) {
               <li><Link to="/gold/24">سعر الذهب عيار 24 اليوم</Link></li>
               <li><Link to="/gold/21">سعر الذهب عيار 21 اليوم</Link></li>
               <li><Link to="/gold/bars">سعر سبائك الذهب اليوم</Link></li>
+              <li><Link to="/gold/ounce">سعر أونصة الذهب اليوم بالجنيه والدولار</Link></li>
               <li><Link to="/">كل أسعار الذهب لحظة بلحظة</Link></li>
             </ul>
           </section>

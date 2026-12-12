@@ -32,6 +32,7 @@ for (const p of ["/about", "/contact", "/privacy", "/terms", "/disclaimer"]) add
 for (const k of goldKarats) add(`/gold/${k.karat}`, "hourly", "0.8");
 add("/gold/pound", "hourly", "0.8");
 add("/gold/bars", "hourly", "0.8");
+add("/gold/ounce", "hourly", "0.8");
 
 for (const c of CURRENCY_ORDER) add(`/currency/${c}`, "hourly", "0.7");
 add("/currency/sagha-dollar", "hourly", "0.8");
