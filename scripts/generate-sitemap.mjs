@@ -28,12 +28,13 @@ add("/tools/making-charges", "monthly", "0.7");
 add("/blog", "weekly", "0.7");
 for (const p of ["/about", "/contact", "/privacy", "/terms", "/disclaimer"]) add(p, "yearly", "0.3");
 
-// العيارات + الجنيه الذهب
+// العيارات + الجنيه الذهب + السبائك
 for (const k of goldKarats) add(`/gold/${k.karat}`, "hourly", "0.8");
 add("/gold/pound", "hourly", "0.8");
 add("/gold/bars", "hourly", "0.8");
 
 for (const c of CURRENCY_ORDER) add(`/currency/${c}`, "hourly", "0.7");
+add("/currency/sagha-dollar", "hourly", "0.8");
 for (const c of cryptoDetails) add(`/crypto/${coinId(c)}`, "hourly", "0.7");
 
 // المقالات (من ملف blog.js)

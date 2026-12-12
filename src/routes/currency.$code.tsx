@@ -2,18 +2,37 @@ import { createFileRoute } from "@tanstack/react-router";
 import CurrencyPage from "@/legacy/pages/CurrencyPage.jsx";
 import { CURRENCY_META } from "@/legacy/data/currencies.js";
 import { seoMeta } from "@/lib/seo";
-import { egyptCurrencyLoader } from "@/lib/egypt-route";
+import { egyptCurrencyLoader, egyptDollarLoader } from "@/lib/egypt-route";
+import SaghaDollarPage from "@/legacy/pages/SaghaDollarPage.jsx";
+import { saghaDollarDescription } from "@/lib/sagha-seo";
 import { currencyDescription } from "@/lib/live-seo";
 
+// /currency/sagha-dollar صفحة خاصة بشرح دولار الصاغة، وباقي الأكواد عملات عادية
+const SAGHA = "sagha-dollar";
+
 function Page() {
-  const { rates } = Route.useLoaderData();
-  return <CurrencyPage initialRates={rates as any} />;
+  const { code } = Route.useParams();
+  const data = Route.useLoaderData() as any;
+  if (String(code).toLowerCase() === SAGHA) return <SaghaDollarPage initialGold={data?.gold ?? null} />;
+  return <CurrencyPage initialRates={data?.rates as any} />;
 }
 
 export const Route = createFileRoute("/currency/$code")({
-  loader: () => egyptCurrencyLoader(),
+  loader: ({ params }) =>
+    String(params.code).toLowerCase() === SAGHA ? egyptDollarLoader() : egyptCurrencyLoader(),
   head: ({ params, loaderData }) => {
     const codeLower = String(params.code || "").toLowerCase();
+    if (codeLower === SAGHA) {
+      return seoMeta({
+        title: "سعر دولار الصاغة اليوم في مصر والفرق عن دولار البنك | ذهبي",
+        description: saghaDollarDescription(
+          (loaderData as any)?.gold,
+          "اعرف سعر دولار الصاغة اليوم في مصر والفرق بينه وبين دولار البنك، وإزاي بيتحسب من سعر الذهب والأونصة.",
+        ),
+        keywords: "دولار الصاغة, سعر دولار الصاغة اليوم, الفرق بين دولار الصاغة ودولار البنك",
+        path: "/currency/sagha-dollar",
+      });
+    }
     const code = codeLower.toUpperCase();
     const meta = (CURRENCY_META as any)[codeLower];
     const label = meta?.name ? "ال" + String(meta.name).split(" ").join(" ال") : code;

@@ -69,7 +69,13 @@ export default function CurrencyInfo({ code, rates }) {
             ))}
           </ul>
           <p>
-            شوف كمان <Link to="/currencies">كل أسعار العملات</Link> و<Link to="/">سعر الذهب اليوم</Link>.
+            شوف كمان <Link to="/currencies">كل أسعار العملات</Link> و<Link to="/">سعر الذهب اليوم</Link>
+            {code === 'usd' && (
+              <>
+                {' '}و<Link to="/currency/sagha-dollar">الفرق بين دولار البنك ودولار الصاغة</Link>
+              </>
+            )}
+            .
           </p>
         </section>
       )}

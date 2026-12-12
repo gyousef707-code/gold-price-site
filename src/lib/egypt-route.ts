@@ -16,12 +16,18 @@ export async function egyptGoldLoader() {
 }
 
 export async function egyptCurrencyLoader() {
-  if (typeof window !== "undefined") return { rates: null };
+  if (typeof window !== "undefined") return { rates: null, gold: null };
   try {
     const { getCurrencyRates } = await import("./market.server");
     const res = await withTimeout(getCurrencyRates(), 1000);
-    return { rates: (res as any)?.rates ?? null };
+    return { rates: (res as any)?.rates ?? null, gold: null };
   } catch {
-    return { rates: null };
+    return { rates: null, gold: null };
   }
+}
+
+// صفحة دولار الصاغة محتاجة بيانات الذهب (دولار البنك والصاغة والفجوة)
+export async function egyptDollarLoader() {
+  const { gold } = await egyptGoldLoader();
+  return { rates: null, gold };
 }
